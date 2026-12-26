@@ -253,7 +253,8 @@ data.
 The ``export_set()`` method supports a ``column_width`` parameter. Depending
 on the value passed, the column width will be set accordingly. It can be
 either ``None``, an integer, or default "adaptive". If "adaptive" is passed,
-the column width will be unique and will be calculated based on values' length.
+each column is sized to its longest value. For a cell with line breaks, only
+the longest line counts.
 For example::
 
     data = tablib.Dataset()

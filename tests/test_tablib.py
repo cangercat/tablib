@@ -1669,6 +1669,11 @@ class XLSXTests(BaseTestCase):
         self.assertEqual(width_before, 11)
         self.assertEqual(width_after, 11)
 
+    def test_xlsx_adaptive_width_uses_longest_line(self):
+        notes = tablib.Dataset(('One\r\nTwo\nThree',), ('',), headers=['Note'])
+        self.assertEqual(self._get_width(notes, 'adaptive'), 5)
+        self.assertEqual(self._get_width(tablib.Databook([notes]), 'adaptive'), 5)
+
     def test_xlsx_column_width_integer(self):
         """Test that column width changes to integer length"""
         width_before, width_after = self._helper_export_column_width(10)
